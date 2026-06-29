@@ -1,0 +1,11 @@
+.env
+.agents/
+.venv/
+__pycache__/
+*.pyc
+Credenciais/
+credenciais_google.json
+token_google.json
+Relatorios/
+Relatorio_Multas_*.txt
+Historico_Leitura_Multas.txt
