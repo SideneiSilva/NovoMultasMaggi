@@ -1083,16 +1083,19 @@ def processar_teste():
     print(f"Término: {datetime.now():%d/%m/%Y %H:%M:%S}")
     print("=" * 80)
 
+    return bool(registros_por_ait)
+
 
 def executar_com_relatorio():
     caminho_relatorio = criar_caminho_relatorio()
     limpar_formato_antigo_historico(caminho_relatorio)
     erro_processamento = None
+    houve_dados_processados = False
     saida_execucao = StringIO()
 
     with redirect_stdout(saida_execucao):
         try:
-            processar_teste()
+            houve_dados_processados = processar_teste()
         except Exception as erro:
             erro_processamento = erro
             print()
@@ -1118,15 +1121,18 @@ def executar_com_relatorio():
     print(montar_resumo_terminal(conteudo_relatorio))
     print(f"Relatório TXT salvo em: {caminho_relatorio}")
 
-    try:
-        enviar_relatorio_email(caminho_relatorio, conteudo_relatorio)
-        print(f"Relatório enviado para: {', '.join(obter_destinatarios_relatorio())}")
-    except Exception as erro_email:
-        print(f"Não foi possível enviar o relatório por e-mail: {erro_email}")
+    if houve_dados_processados:
+        try:
+            enviar_relatorio_email(caminho_relatorio, conteudo_relatorio)
+            print(f"Relatório enviado para: {', '.join(obter_destinatarios_relatorio())}")
+        except Exception as erro_email:
+            print(f"Não foi possível enviar o relatório por e-mail: {erro_email}")
+    else:
+        print("Relatório não enviado: nenhum e-mail com dados foi processado.")
 
     return erro_processamento is None
 
 
 if __name__ == "__main__":
-    executar_com_relatorio()
-    input("Pressione ENTER para sair...")
+    sucesso = executar_com_relatorio()
+    sys.exit(0 if sucesso else 1)

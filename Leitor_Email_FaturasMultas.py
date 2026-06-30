@@ -52,8 +52,9 @@ CABECALHO_AIT = "AIT"
 CABECALHO_VALOR_FATURADO = "ValorFaturado"
 CABECALHO_TAXA_ADM = "TaxaADM"
 DESTINATARIOS_RESUMO = [
-    "sidenei.silva@smart.log.br",
     "douglas.lopes@smart.log.br",
+    "fernanda.almeida@smart.log.br",
+    "sidenei.silva@smart.log.br",
 ]
 
 
@@ -710,20 +711,28 @@ def processar_emails_fatura():
         resultado_google,
         aits_sem_taxa,
     )
-    linha_destinatarios = (
-        "Resumo enviado para: "
-        f"{', '.join(DESTINATARIOS_RESUMO)}"
-    )
-    resumo_enviado = f"{resumo_final}\n{linha_destinatarios}"
+    if multas_extraidas:
+        linha_destinatarios = (
+            "Resumo enviado para: "
+            f"{', '.join(DESTINATARIOS_RESUMO)}"
+        )
+        resumo_enviado = f"{resumo_final}\n{linha_destinatarios}"
 
-    try:
-        enviar_resumo_email(resumo_enviado)
-        print()
-        print(resumo_enviado)
-    except Exception as erro_email:
+        try:
+            enviar_resumo_email(resumo_enviado)
+            print()
+            print(resumo_enviado)
+        except Exception as erro_email:
+            print()
+            print(resumo_final)
+            print(
+                "ATENÇÃO: não foi possível enviar o resumo por e-mail: "
+                f"{erro_email}"
+            )
+    else:
         print()
         print(resumo_final)
-        print(f"ATENÇÃO: não foi possível enviar o resumo por e-mail: {erro_email}")
+        print("Resumo não enviado: nenhum e-mail com dados foi processado.")
 
 
 if __name__ == "__main__":
@@ -736,6 +745,6 @@ if __name__ == "__main__":
         print("=" * 80)
         print(erro)
         print("=" * 80)
+        sys.exit(1)
 
-    if sys.stdin.isatty():
-        input("Pressione ENTER para sair...")
+    sys.exit(0)

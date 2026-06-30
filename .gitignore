@@ -3,6 +3,7 @@
 .venv/
 __pycache__/
 *.pyc
+*.log
 Credenciais/
 credenciais_google.json
 token_google.json

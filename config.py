@@ -29,7 +29,11 @@ PASTA_EMAIL = os.getenv("PASTA_EMAIL", "INBOX")
 ASSUNTO_ALVO = os.getenv("ASSUNTO_ALVO", "Informação de Autuação")
 EMAIL_RELATORIO_DESTINO = os.getenv(
     "EMAIL_RELATORIO_DESTINO",
-    "sidenei.silva@smart.log.br,douglas.lopes@smart.log.br",
+    (
+        "douglas.lopes@smart.log.br,"
+        "fernanda.almeida@smart.log.br,"
+        "sidenei.silva@smart.log.br"
+    ),
 )
 
 
